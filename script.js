@@ -8,6 +8,9 @@ const baseClasses = ["img1", "img2", "img3", "img4", "img5"];
 const duplicate = baseClasses[Math.floor(Math.random() * baseClasses.length)];
 const imagesOrder = [...baseClasses, duplicate];
 
+resetBtn.style.display = 'hidden'
+verifyBtn.style.display = 'hidden'
+
 for (let i = imagesOrder.length - 1; i > 0; i--) {
   const j = Math.floor(Math.random() * (i + 1));
   [imagesOrder[i], imagesOrder[j]] = [imagesOrder[j], imagesOrder[i]];
@@ -34,7 +37,7 @@ imagesOrder.forEach((imgClass) => {
     if (selectedImages.length === 2) {
       verifyBtn.style.display = "inline-block";
     } else {
-      verifyBtn.style.display = "none";
+      verifyBtn.style.display = "hidden";
     }
   });
 
@@ -45,14 +48,14 @@ imagesOrder.forEach((imgClass) => {
 resetBtn.addEventListener("click", () => {
   selectedImages.forEach((img) => img.classList.remove("selected"));
   selectedImages = [];
-  resetBtn.style.display = "none";
-  verifyBtn.style.display = "none";
+  resetBtn.style.display = "hidden";
+  verifyBtn.style.display = "hidden";
   para.textContent = "";
 });
 
 // 4. Verify selection
 verifyBtn.addEventListener("click", () => {
-  verifyBtn.style.display = "none";
+  verifyBtn.style.display = "hidden";
 
   if (selectedImages[0].dataset.img === selectedImages[1].dataset.img) {
     para.textContent = "You are a human. Congratulations!";
