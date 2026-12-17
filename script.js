@@ -60,4 +60,6 @@ verifyBtn.addEventListener("click", () => {
     para.textContent = "We can't verify you as a human. You selected the non-identical tiles.";
   }
 	resetBtn.style.visibility = "hidden";
+	selectedImages.forEach((img) => img.classList.remove("selected"));
+	selectedImages = []
 });
