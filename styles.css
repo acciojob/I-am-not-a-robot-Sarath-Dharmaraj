@@ -36,4 +36,5 @@ p {
 
 button {
   margin: 20px;
+  visibility: hidden;
 }

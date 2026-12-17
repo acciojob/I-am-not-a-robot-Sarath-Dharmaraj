@@ -8,9 +8,6 @@ const baseClasses = ["img1", "img2", "img3", "img4", "img5"];
 const duplicate = baseClasses[Math.floor(Math.random() * baseClasses.length)];
 const imagesOrder = [...baseClasses, duplicate];
 
-resetBtn.style.visibility = "hidden";
-verifyBtn.style.visibility = "hidden";
-
 for (let i = imagesOrder.length - 1; i > 0; i--) {
   const j = Math.floor(Math.random() * (i + 1));
   [imagesOrder[i], imagesOrder[j]] = [imagesOrder[j], imagesOrder[i]];
@@ -62,4 +59,5 @@ verifyBtn.addEventListener("click", () => {
   } else {
     para.textContent = "We can't verify you as a human. You selected the non-identical tiles.";
   }
+	resetBtn.style.visibility = "hidden";
 });
