@@ -8,8 +8,8 @@ const baseClasses = ["img1", "img2", "img3", "img4", "img5"];
 const duplicate = baseClasses[Math.floor(Math.random() * baseClasses.length)];
 const imagesOrder = [...baseClasses, duplicate];
 
-resetBtn.style.display = 'hidden'
-verifyBtn.style.display = 'hidden'
+resetBtn.style.visibility = "hidden";
+verifyBtn.style.visibility = "hidden";
 
 for (let i = imagesOrder.length - 1; i > 0; i--) {
   const j = Math.floor(Math.random() * (i + 1));
@@ -31,13 +31,13 @@ imagesOrder.forEach((imgClass) => {
     img.classList.add("selected");
     selectedImages.push(img);
 
-    resetBtn.style.display = "inline-block";
+    resetBtn.style.visibility = "visible";
 
     // Only show Verify when exactly 2 images are selected
     if (selectedImages.length === 2) {
-      verifyBtn.style.display = "inline-block";
+      verifyBtn.style.visibility = "visible";
     } else {
-      verifyBtn.style.display = "hidden";
+      verifyBtn.style.visibility = "hidden";
     }
   });
 
@@ -48,14 +48,14 @@ imagesOrder.forEach((imgClass) => {
 resetBtn.addEventListener("click", () => {
   selectedImages.forEach((img) => img.classList.remove("selected"));
   selectedImages = [];
-  resetBtn.style.display = "hidden";
-  verifyBtn.style.display = "hidden";
+  resetBtn.style.visibility = "hidden";
+  verifyBtn.style.visibility = "hidden";
   para.textContent = "";
 });
 
 // 4. Verify selection
 verifyBtn.addEventListener("click", () => {
-  verifyBtn.style.display = "hidden";
+  verifyBtn.style.visibility = "hidden";
 
   if (selectedImages[0].dataset.img === selectedImages[1].dataset.img) {
     para.textContent = "You are a human. Congratulations!";
